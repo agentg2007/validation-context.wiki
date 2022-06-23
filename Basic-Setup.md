@@ -1,4 +1,4 @@
-### Creating input components
+## Creating input components
 
 ```typescript
 import { InputComponentType, withValidation } from "@nthity/validation";
@@ -17,7 +17,7 @@ const Input = withValidation<InputComponentType<string>>((props) => {
 ```
 
 
-### Using validation provider
+## Using validation provider
 
 ```typescript
 import ValidationContextProvider, {
