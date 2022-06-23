@@ -1,3 +1,20 @@
+
+
+
+
+# Custom Validator
+You can create your own custom validator.
+```typescript
+const TextIsNotFooBarValidator = (value:any, oldValue:any, params:any) => {
+   return ({
+     valid: value != "FooBar",
+     message: "Value contains FooBar"
+   })
+}
+```
+
+# Default Validators
+You can use built-in validators included in the package.
 ## RequiredFieldValidator
 > This validator is used to make an input control required.
 
