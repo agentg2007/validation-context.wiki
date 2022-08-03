@@ -1,14 +1,15 @@
 ## Creating input components
 
 ```typescript
-import { InputComponentType, withValidation } from "@nthity/validation";
+import { InputComponentType, withValidation, useComponentValidationState } from "@nthity/validation";
 
-const Input = withValidation<InputComponentType<string>>((props) => {
+type InputProps = InputComponentType<string>;
+const Input = withValidation<InputProps>((props: InputProps) => {
   const { className = "", componentId, value, onChange } = props;
-  const { valid, css, messages } = useValidationState(componentId);
+  const { valid, messages } = useComponentValidationState(componentId);
   return (
     <div className={className}>
-      <div className={valid ? "" : css}>
+      <div className={valid ? "" : "error"}>
         <input value={value} onChange={(e) => onChange(e.target.value)} />
       </div>
     </div>
