@@ -5,7 +5,7 @@ import { InputComponentType, withValidation, useComponentValidationState } from 
 
 type InputProps = InputComponentType<string>;
 const Input = withValidation<InputProps>((props: InputProps) => {
-  const { className = "", value, onChange } = props;
+  const { className = "", componentId, value, onChange } = props;
   const { valid, messages } = useComponentValidationState(componentId);
   return (
     <div className={className}>
